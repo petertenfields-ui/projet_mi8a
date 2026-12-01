@@ -21,7 +21,16 @@ async def main():
                             microphone.read,
                             BLOCK_SIZE
                             )
-                #assuming the output of the audio analysis is gonna be of the form {'frequency':int, 'treble':int}
+                """
+                assuming the output of the audio analysis is gonna be of the form: 
+                {
+                'amplitude':float,
+                'treble':float,
+                'bass':float,
+                'mid':float,
+                etc
+                }
+                """
                 features = analyse_audio(samples[:,0], SAMPLE_RATE)
                 await websocket.send(json.dump(features))
         
