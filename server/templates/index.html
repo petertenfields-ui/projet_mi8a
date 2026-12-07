@@ -1,10 +1,26 @@
 <!doctype html>
 <html>
+    <head>
+        <head>
+            <title>Projet MI8-A</title>
+            <link rel="stylesheet" href="{{url_for('static', path='/css/style.css')}}">
+            <script src="{{ url_for('static', path='/js/apparence.js') }}" type="module"></script>
+        </head>
+    </head>
     <body>
-        <h1>Hello, {{user.username}}! bruh</h1>
+        <h1>Transformation de son en vague</h1>
+        <HR>
+            <!-- refaire les noms / l'ordre -->
+        <input id="ancien" class="bouton_rect" type="button" name="prec_enre" value="ancien enregistrement">
+        <span id="ancien_enre" class="cache">test</span>                   <!-- voir comment lier avec la bdd surement a transformer en input-->
+        <input class="bouton_rect" type="button" name="save" value=" save ">
+        <input class="bouton_rect" type="button" name="arreter" value="fin ">
+        <input class="bouton_rect" type="button" name="pause" value=" || ">   <!-- faire en sorte que le bouton se transforme en unpause-->
+         <HR>
         <canvas id = "canvas1"></canvas>
-       
-        <link rel="stylesheet" href="{{url_for('static', path = '/css/style.css')}}">
+
+
+        
         <script src="{{ url_for('static', path='/js/waves.js') }}" type = "module" ></script>
         <script src="{{ url_for('static', path='/js/app.js') }}" type = "module"></script>
         
