@@ -8,8 +8,8 @@ from audio.capture import open_microphone
 With I2S:
 """
 SAMPLE_RATE = 44100
-BLOCK_SIZE = 2080
-SERVER_URL = "ws://l'adresse_ip"
+BLOCK_SIZE = 1024
+SERVER_URL = 'ws://127.0.0.1:8000/ws/audio'
 async def main():
     with open_microphone(SAMPLE_RATE, BLOCK_SIZE) as microphone:
         #connection au serveur FastAPI
@@ -33,6 +33,7 @@ async def main():
                 """
                 features = analyse_audio(samples[:,0], SAMPLE_RATE)
                 await websocket.send(json.dump(features))
+                await asyncio.sleep(0.1)
         
 
 if __name__ == '__main__':

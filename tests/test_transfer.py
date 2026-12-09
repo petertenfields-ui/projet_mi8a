@@ -2,22 +2,26 @@ import asyncio
 import websockets
 import json
 import math
-
+import time
+from server.audio import analyse_audio
 SERVER_URL = 'ws://127.0.0.1:8000/ws/audio'
-
+CHUNK_SIZE = 2048
 async def main():
+    
+    with open('tests/audio_record.json', 'r') as f:
+        d = json.load(f)
+    samples = d["audio"]
+    sample_rate = d["smp_rate"]
     async with websockets.connect(SERVER_URL) as websocket:
         print("Connecté fastapi")
-        counter = 0
-        while True:
-            features = {
-                "a":abs(math.sin(counter*0.1)),
-                "b":abs(math.sin(counter*0.2)),
-                "c":abs(math.sin(counter*0.3)),
-                "d":abs(math.sin(counter*0.4))
-            }
+        for start in range(0, len(samples) - CHUNK_SIZE + 1, CHUNK_SIZE):
+            chunk = samples[start:start + CHUNK_SIZE]
+            start_time = time.perf_counter()
+            features = analyse_audio(chunk, sample_rate)
             await websocket.send(json.dumps(features))
             print("Sent",features)
-            counter+=1
-            await asyncio.sleep(1)
+            duration = CHUNK_SIZE / sample_rate
+            elapsed = time.perf_counter() - start_time
+            
+            await asyncio.sleep(max(0, duration - elapsed))
 asyncio.run(main())

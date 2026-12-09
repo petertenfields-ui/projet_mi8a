@@ -14,7 +14,7 @@ socket.onmessage = (event) =>{
     //test:
     console.log("bien reçu", audio);
     // appeler la fonction pour dessiner
-    run(audio["a"]);
+    run(audio);
 };
 socket.onerror = (error) => {
     console.log('erreur', error);

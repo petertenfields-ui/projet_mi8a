@@ -6,11 +6,8 @@ import math
 def analyse_audio(samples, sample_size=44100):
 
     # Convert raw bytes to array of int16
-    audio_data = np.frombuffer(samples, dtype=np.int16)
-
-    # Normalize values between 0 and 1
-    normalized_data = audio_data.astype(np.float32) / 32768.0
-
+    #audio_data = np.frombuffer(samples, dtype=np.int16)
+    normalized_data = np.array(samples, dtype = np.float32)
     # Time_domain features
     amplitude = np.sqrt(np.mean(normalized_data**2))
     amplitude_db = 20*math.log10(amplitude)
