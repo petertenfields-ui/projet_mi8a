@@ -3,6 +3,7 @@ import websockets
 import json
 import math
 import time
+import numpy as np
 from server.audio import analyse_audio
 SERVER_URL = 'ws://127.0.0.1:8000/ws/audio'
 CHUNK_SIZE = 2048
@@ -10,7 +11,10 @@ async def main():
     
     with open('tests/audio_record.json', 'r') as f:
         d = json.load(f)
+    rng = np.random.default_rng()
+    randomstuffgo = rng.random(CHUNK_SIZE)*rng.choice([-1,1], CHUNK_SIZE)
     samples = d["audio"]
+    #samples = randomstuffgo
     sample_rate = d["smp_rate"]
     async with websockets.connect(SERVER_URL) as websocket:
         print("Connecté fastapi")

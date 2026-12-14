@@ -24,7 +24,7 @@ let smooth = {
 const clamp = (v, min, max) => Math.min(Math.max(v, min), max);
 
 const SAMPLES = 250;
-const MIN_ROWS = 10;
+const MIN_ROWS = 7;
 const MAX_ROWS = 30;
 function tick(t, dt) {
     const smoothFactor = (speed) => (1 - Math.exp(-speed * dt));
@@ -33,7 +33,7 @@ function tick(t, dt) {
     const ampSmoothing = smoothFactor(3);
 
     const flatSmoothing = smoothFactor(3);
-    const speed = t["centroid"] * 0.5 + 0.5;
+    //const speed = t["centroid"] * 0.5 + 0.5;
     const centroidSmoothing = smoothFactor(2);
 
     smooth.flatness += (t["flatness"] - smooth.flatness) * flatSmoothing;
@@ -68,19 +68,19 @@ var draw = function (time) {
         const phase = r * 0.18 + timephase * (0.5 + normalized_centroid); //phase offset for each row
         const amp = wave_size * (0.5 + Math.pow(Math.sin(r * 0.3 + timephase * 0.5), 2) * 0.5);//variation between rows
 
-        const isAmber = normalized > 0.45;
         //alpha is based on the amplitude of the wave, so that when the wave is more intense, the color is more visible
+        const alpha_amp = Math.pow(1 - Math.abs(normalized), 2) * 0.5 + 0.05 + amplitude * 0.5;
         const alpha = Math.pow(1 - Math.abs(normalized), 2) * 0.5 + 0.05;
-        $.strokeStyle = `rgba(${Math.round(smooth.bass * 255)},${Math.round(smooth.mid * 255)},${Math.round(smooth.treble * 255)},0.5)`;
+        $.strokeStyle = `rgba(${Math.round(smooth.bass * 255)},${Math.round(smooth.mid * 255)},${Math.round(smooth.treble * 255)},${alpha_amp})`;
         $.lineWidth = 0.7 + amplitude * 0.5;
         $.beginPath();
         for (let i = 0; i <= SAMPLES; i++) {
             const u = i / SAMPLES, x = u * w;
             let y = Math.sin(u * frequency + phase) * amp;
             y += Math.sin(u * 13 - phase * 1.7) * amp * 0.3;
-            //distoriiton
-            y += Math.sin(u * 7 + timephase * 0.5) * distortion * 0.5;
-            y += Math.sin(u * 3 - timephase * 0.2) * distortion * 0.3;
+            //distortion
+            y += Math.sin(u * 7 + timephase * 0.5) * distortion * 0.5 + Math.atan(u * 10 - timephase * 0.5) * distortion * 0.2;
+            y += Math.sin(u * 3 - timephase * 0.2) * distortion * 0.3 + Math.atan(u * 5 + timephase * 0.3) * distortion * 0.1;
 
             y *= 1 + amplitude * 0.5;
             const Y = yBase + y;
