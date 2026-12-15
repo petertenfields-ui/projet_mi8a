@@ -1,10 +1,16 @@
-#TODO:make a websocket connection to get data to fastapi
+# TODO:make a websocket connection to get data to fastapi
 from fastapi import APIRouter, WebSocket, WebSocketDisconnect
+import re
+import os
+import json
+from server.database import init_db, add_sound
 router = APIRouter()
-connections : set[WebSocket] = set()
+connections: set[WebSocket] = set()
+
+
 @router.websocket("/ws/audio")
-async def receive_audio(websocket:WebSocket):
-    #Envoi de l'audio
+async def receive_audio(websocket: WebSocket):
+    # Envoi de l'audio
     await websocket.accept()
     print("audio connect")
     try:
@@ -23,8 +29,9 @@ async def receive_audio(websocket:WebSocket):
     except WebSocketDisconnect:
         print("Disconnected")
 
+
 @router.websocket("/ws/visual")
-async def visualisation(websocket:WebSocket):
+async def visualisation(websocket: WebSocket):
     await websocket.accept()
     connections.add(websocket)
     print("brosw connected")
@@ -34,3 +41,52 @@ async def visualisation(websocket:WebSocket):
     except WebSocketDisconnect:
         print("brows disconnected")
         connections.discard(websocket)
+
+
+def process_name(name):
+    name = name.strip().lower()
+    name = re.sub(r"[^a-z0-9\s-]", "", name)
+    return re.sub(r"\s+", "-", name)
+
+
+def save_json(rec_name, rec_data):
+    os.makedirs("recordings", exist_ok=True)
+    filename = f"{process_name(rec_name)}.json"
+    filepath = os.path.join("recordings", filename)
+    with open(filepath, "w", encoding="utf-8") as f:
+        json.dump(rec_data, f)
+    return filepath
+
+
+@router.websocket("/ws")
+async def websocket_endpoint(websocket: WebSocket):
+    print("check")
+    await websocket.accept()
+    observations = []
+    recording_name = ""
+    try:
+        while True:
+            message = await websocket.receive_json()
+            if message["type"] == "start":
+                recording_name = message["name"]
+                observations = []
+            elif message["type"] == "data":
+                observations.append(message["content"])
+            elif message["type"] == "save":
+                duration = message["duration"]
+                observations = message["observations"]
+                recording_name = message["name"]
+                data = {
+                    "name": recording_name,
+                    "duration": duration,
+                    "observations": observations
+                }
+                filepath = save_json(recording_name, data)
+                add_sound(nom_fichier=recording_name,
+                          duree=duration, chemin_json=filepath)
+                await websocket.send_json({
+                    "success": "success",
+                    "filepath": filepath
+                })
+    except WebSocketDisconnect:
+        print("browser disconnected")

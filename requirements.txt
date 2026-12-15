@@ -2,3 +2,8 @@ fastapi
 uvicorn
 sounddevice
 websockets
+fastapi
+pathlib
+sqlite3
+numpy
+math

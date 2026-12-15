@@ -10,14 +10,15 @@ def init_db() -> None:
             id INTEGER PRIMARY KEY,
             Nom_Fichier TEXT NOT NULL,
             Date TEXT DEFAULT CURRENT_TIMESTAMP,
-            Duree REAL
+            Duree REAL,
+            Chemin_JSON TEXT NOT NULL
         )
     """)
     connexion.commit()
     connexion.close()
 
 
-def add_sound(nom_fichier: str, duree: float):
+def add_sound(nom_fichier: str, duree: float, chemin_json: str):
     """
     ajoute un son dans la table
     """
@@ -25,8 +26,8 @@ def add_sound(nom_fichier: str, duree: float):
     cursor = connexion.cursor()
 
     cursor.execute(
-        "INSERT INTO sounds (Nom_Fichier, Duree) VALUES (?, ?)",
-        (nom_fichier, duree)
+        "INSERT INTO sounds (Nom_Fichier, Duree) VALUES (?, ?,?)",
+        (nom_fichier, duree, chemin_json)
     )
     connexion.commit()
     connexion.close()
