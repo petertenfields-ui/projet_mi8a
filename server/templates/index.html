@@ -19,9 +19,10 @@
         <input class="bouton_rect" type="button" name="arreter" value="fin ">
         <input class="bouton_rect" type="button" name="pause" value=" || ">   <!-- faire en sorte que le bouton se transforme en unpause-->
          <HR>
+        <div>
         <canvas id = "canvas1"></canvas>
-
-
+        <input id="start" class="bouton_rond" type="button" name="commencer" value="START">
+        </div>
         
         <script src="{{ url_for('static', path='/js/waves.js') }}" type = "module" ></script>
         <script src="{{ url_for('static', path='/js/app.js') }}" type = "module"></script>
