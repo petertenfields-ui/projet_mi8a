@@ -1,11 +1,12 @@
 import uvicorn
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, Request, HTTPException
 from fastapi.templating import Jinja2Templates
 from fastapi.staticfiles import StaticFiles
 from server.api.websocket import router as websocket_router
 from pathlib import Path
-from server.database import init_db
+from server.database import init_db, count_sounds, get_sound, list_sound, DB_PATH
 from contextlib import asynccontextmanager
+import json
 BASE_DIR = Path(__file__).resolve().parent
 templates = Jinja2Templates(directory=str(BASE_DIR/"templates"))
 @asynccontextmanager
@@ -22,8 +23,48 @@ async def hello(request:Request):
         name = "index.html",
         context = {
             "title": "Visualisation",
-            "user":{"username":"Machin"}
+            "user": {"username":"Machin"}
         }
-        )
+    )
+@app.get("/api/recordings")
+async def recordings(request:Request):
+    print("DB_PATH:",DB_PATH)
+    sounds = list_sound()
+    for i in range(len(sounds)):
+        with open(sounds[i][4],"r") as json_record:
+            data = json.load(json_record)
+            sounds[i] = sounds[i] + (data["observations"],)
+
+    return {
+        "count":count_sounds(),
+        "recordings":[
+            {
+                "id": sound[0],
+                "name": sound[1],
+                "date": sound[2],
+                "duration": sound[3],
+                "json_path": sound[4],
+                "observations": sound[5]
+            }
+            for sound in sounds
+        ]
+    }
+@app.get("/api/recordings/{sound_id}")
+async def recording_detail(sound_id:int):
+    sound = get_sound(sound_id)
+    print("is this represented?", sound)
+    if sound is None:
+        raise HTTPException(status_code = 404, detail = "recording not found")
+    with open(sound[4],'r') as json_file:
+        data = json.load(json_file)
+        sound = sound + (data["observations"],)
+    return {
+        "id" : sound[0],
+        "name" : sound[1],
+        "date": sound[2],
+        "duration":sound[3],
+        "json_path":sound[4],
+        "observations":sound[5]
+    }
 if __name__ == "__main__":
     uvicorn.run(app)

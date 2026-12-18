@@ -1,10 +1,13 @@
 import sqlite3
-
+from pathlib import Path    
+DB_PATH = Path(__file__).resolve().parent/"sons.db"
 
 def init_db() -> None:
-    connexion = sqlite3.connect("sons.db")
+    print("path:",DB_PATH)
+    print("Going here?")
+    connexion = sqlite3.connect(DB_PATH)
     cursor = connexion.cursor()
-
+    print("table_initizalid")
     cursor.execute("""
         CREATE TABLE IF NOT EXISTS sounds (
             id INTEGER PRIMARY KEY,
@@ -14,20 +17,27 @@ def init_db() -> None:
             Chemin_JSON TEXT NOT NULL
         )
     """)
+    print("and now?")
     connexion.commit()
+    cursor.execute("""
+    SELECT name FROM sqlite_master
+    WHERE type = 'table'
+""")
+    print("tables after init:",cursor.fetchall())
     connexion.close()
+    print("checking")
 
 
 def add_sound(nom_fichier: str, duree: float, chemin_json: str):
     """
     ajoute un son dans la table
     """
-    connexion = sqlite3.connect("sons.db")
+    connexion = sqlite3.connect(DB_PATH)
     cursor = connexion.cursor()
 
     cursor.execute(
-        "INSERT INTO sounds (Nom_Fichier, Duree) VALUES (?, ?,?)",
-        (nom_fichier, duree, chemin_json)
+        "INSERT INTO sounds (Nom_Fichier, Duree, Chemin_Json, Observations) VALUES (?, ?,?)",
+        (nom_fichier, duree, chemin_json,)
     )
     connexion.commit()
     connexion.close()
@@ -37,7 +47,7 @@ def del_sound(id_sound: int):
     """
     supprime un son de la table
     """
-    connexion = sqlite3.connect("sons.db")
+    connexion = sqlite3.connect(DB_PATH)
     cursor = connexion.cursor()
 
     cursor.execute("DELETE FROM sounds WHERE id = ?", (id_sound,))
@@ -50,9 +60,9 @@ def list_sound():
     """
     renvoie la liste des sons
     """
-    connexion = sqlite3.connect("sons.db")
+    connexion = sqlite3.connect(DB_PATH)
     cursor = connexion.cursor()
-
+    print("path_list", DB_PATH)
     cursor.execute("SELECT * FROM sounds")
     sons = cursor.fetchall()
 
@@ -64,7 +74,7 @@ def count_sounds():
     """
     compte les sons dans la base de donnees
     """
-    connexion = sqlite3.connect("sons.db")
+    connexion = sqlite3.connect(DB_PATH)
     cursor = connexion.cursor()
 
     cursor.execute("SELECT COUNT(*) FROM sounds")
@@ -78,12 +88,12 @@ def get_sound(id_son: int):
     """
     donne le son voulu avec son id
     """
-    connexion = sqlite3.connect("sons.db")
+    connexion = sqlite3.connect(DB_PATH)
     cursor = connexion.cursor()
 
     cursor.execute("SELECT * FROM sounds WHERE id = ?", (id_son,))
     son = cursor.fetchone()
-
+    print(f"son n°{id_son}:",son)
     connexion.close()
     return son
 
@@ -92,7 +102,7 @@ def get_last_sound():
     """
     donne le dernier son enregistre
     """
-    connexion = sqlite3.connect("sons.db")
+    connexion = sqlite3.connect(DB_PATH)
     cursor = connexion.cursor()
 
     cursor.execute("SELECT * FROM sounds ORDER BY id DESC LIMIT 1")
@@ -106,7 +116,7 @@ def get_last_sounds(n: int):
     """
     donne les n derniers sons enregistres
     """
-    connexion = sqlite3.connect("sons.db")
+    connexion = sqlite3.connect(DB_PATH)
     cursor = connexion.cursor()
 
     cursor.execute("SELECT * FROM sounds ORDER BY id DESC LIMIT ?", (n,))
