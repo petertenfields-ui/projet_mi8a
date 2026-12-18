@@ -36,8 +36,8 @@ def add_sound(nom_fichier: str, duree: float, chemin_json: str):
     cursor = connexion.cursor()
 
     cursor.execute(
-        "INSERT INTO sounds (Nom_Fichier, Duree, Chemin_Json, Observations) VALUES (?, ?,?)",
-        (nom_fichier, duree, chemin_json,)
+        "INSERT INTO sounds (Nom_Fichier, Duree, Chemin_Json) VALUES (?, ?,?)",
+        (nom_fichier, duree, chemin_json)
     )
     connexion.commit()
     connexion.close()

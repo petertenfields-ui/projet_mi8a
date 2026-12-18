@@ -67,10 +67,12 @@ async def websocket_endpoint(websocket: WebSocket):
     try:
         while True:
             message = await websocket.receive_json()
+            
             if message["type"] == "start":
                 recording_name = message["name"]
                 observations = []
             elif message["type"] == "data":
+                print("data added")
                 observations.append(message["content"])
             elif message["type"] == "save":
                 duration = message["duration"]

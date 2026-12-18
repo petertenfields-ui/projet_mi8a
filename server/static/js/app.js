@@ -87,12 +87,13 @@ function saveRecording(){
     if (!is_recording||saveSocket.readyState!==WebSocket.OPEN) return;
     const duration = (Date.now() - start_time)/1000;    
     is_recording = false;
+    console.log("save_obs:",observations);
     saveSocket.send(JSON.stringify({
         type:"save",
         name:recName,
         duration:duration,
         observations : observations
-    }))
+    }));
     console.log("recording stopped");
 }
 if (bouton){
@@ -118,12 +119,15 @@ socket.onmessage = (event) =>{
     console.log("bien reçu", audio);
     // appeler la fonction pour dessiner
     run(audio);
-    console.log("Do you go here?")
+    console.log("Do you go here?");
+    console.log(is_recording);
     if (is_recording){
+        
         observations.push({
             ...audio,
             timestamp: Date.now()
         });
+        console.log("observations:",observations);
     }
 };
 socket.onerror = (error) => {

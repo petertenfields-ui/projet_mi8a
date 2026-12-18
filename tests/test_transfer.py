@@ -12,7 +12,7 @@ async def main():
     with open('tests/audio_record.json', 'r') as f:
         d = json.load(f)
     rng = np.random.default_rng()
-    randomstuffgo = rng.random(CHUNK_SIZE)*rng.choice([-1,1], CHUNK_SIZE)
+    randomstuffgo = rng.random(CHUNK_SIZE*10)*rng.choice([-1,1], CHUNK_SIZE*10)
     samples = d["audio"]
     #samples = randomstuffgo
     sample_rate = d["smp_rate"]
