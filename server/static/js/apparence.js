@@ -20,3 +20,8 @@
       });
     });
   }
+
+const bouton_r = document.getElementById('start');
+bouton_r.addEventListener('click', () => {
+  bouton_r.style.display = 'none';
+});

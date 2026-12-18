@@ -1,3 +1,37 @@
+@font-face {
+  font-family: "Bakula";
+  src: url("../fonts/Bakula.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Melody";
+  src: url("../fonts/Melody Days.otf") format("opentype");
+}
+
+body {
+  font-family: "Melody", sans-serif;
+  font-size : 20px
+}
+
 .cache {
     display: none;
+}
+
+.bouton_rect {
+  font-family: "Bakula", sans-serif;
+}
+
+.bouton_rond {
+  font-family: "Melody", sans-serif;
+  position: absolute;
+  top: 70%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 500px;
+  height: 500px;
+  font-size: 100px;
+  border-radius: 50%;
+  color : black;
+  background-color: #AD1F05;
+  border-color: black;
 }
