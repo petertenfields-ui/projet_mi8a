@@ -13,8 +13,8 @@ async def main():
         d = json.load(f)
     rng = np.random.default_rng()
     randomstuffgo = rng.random(CHUNK_SIZE*10)*rng.choice([-1,1], CHUNK_SIZE*10)
-    samples = d["audio"]
-    #samples = randomstuffgo
+    #samples = d["audio"]
+    samples = randomstuffgo
     sample_rate = d["smp_rate"]
     async with websockets.connect(SERVER_URL) as websocket:
         print("Connecté fastapi")

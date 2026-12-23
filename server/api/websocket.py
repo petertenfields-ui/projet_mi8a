@@ -37,7 +37,13 @@ async def visualisation(websocket: WebSocket):
     print("brosw connected")
     try:
         while True:
-            await websocket.receive_text()
+            start = await websocket.receive_text()
+            if start == "start":
+                with open('audio/capture&transfer.py','r') as file:
+                    code = file.read()
+                    exec(code)
+                start = ""
+                
     except WebSocketDisconnect:
         print("brows disconnected")
         connections.discard(websocket)

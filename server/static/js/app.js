@@ -1,9 +1,6 @@
-
+//TODO: Make it so that the data is only starting to be sent/recorded when the user presses start
 import {run} from "./waves.js";
 import { displayRecordings } from "./apparence.js";
-import { fetchJSONdata } from "./json_data.js";
-
-
 
 let is_recording = false;
 let start_time = null;
@@ -107,13 +104,23 @@ stop.addEventListener("click", saveRecording);
 socket.onopen = () => {
     console.log("stuff1");
 };
+const button = document.getElementById("start");
+let pressed = false;
 
-
+button.addEventListener('click', () => {
+    socket.send(JSON.stringify(
+        "start"
+    ));
+});
 socket.onmessage = (event) =>{
     const audio = JSON.parse(event.data);
     if (audio.status){
         console.log("just status", audio);
         return;
+    }
+    if (!pressed){
+        button.click();
+        pressed = true;
     }
     //test:
     console.log("bien reçu", audio);
