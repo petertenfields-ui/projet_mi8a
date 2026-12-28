@@ -1,9 +1,3 @@
-  const bouton = document.getElementById("ancien");
-  const truc = document.getElementById("ancien_enre");
-  
-  bouton.addEventListener("click", () => {
-    truc.classList.toggle("cache");
-  });
 
   export function displayRecordings(info, onOpen){
     let box = "<table width = '100%'>";
@@ -31,4 +25,5 @@ const button = document.getElementById("ancien");
 document.getElementById("recordBox").style.display = "none";
 button.addEventListener("click", () => {
   document.getElementById("recordBox").style.display = "block";
+  bouton_r.style.display = 'inline-block' ;
 })
