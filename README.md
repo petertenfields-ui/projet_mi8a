@@ -1,11 +1,25 @@
-Structure:
-Récupération de l'audio grâce au microphone
-Lecture de l'audio dans server/audio/capture.py
-Calculs dans server/audio/analyse.py
-Résultats traités puis envoyés sous forme de JSON au FastAPI par websocket
-On produit l'image puis la renvoie par websocket au browser
-How to use :
-Run in the following order:
-uvicorn server.main:app --reload
-(In a separate terminal):
-python3 -m pytest tests/test_transfer.py
+## Visualisation d'audio à l'aide d'un raspberryPi
+Récupère du son depuis depuis un microphone USB, dessine les vagues représentant le son sur une page web, et sauvegarde les enregistrements pour les rejouer. La récupération de son démarre par pression de bouton physique ou web
+## Requirements:
+-RaspberryPi avec python 3.11 ou une version plus récente
+-un microphone USB
+-bouton GPIO  
+## Lancement:
+-Installation des librairies:
+    pip install -r requirements.txt
+-Connecter le micro au raspberryPi
+-Connecter le bouton entre le 11e pin (GPIO17) et GND
+-lancer le serveur en utilisant:
+    -"uvicorn server.main:app --reload" et ouvrir http://127.0.0.1:8000  
+    ou si depuis une autre machine que celle où est connectée le raspberryPi
+    -"uvicorn server.main:app --host 0.0.0.0" et ouvrir http://{adresse ip du raspberryPi}:8000
+-démarrer le microphone en appuyant soit  sur le bouton physique soit sur le bouton présent sur la page web
+## Utilisation:
+Pour enregistrer le son:
+-Entrer un nom(entrer plusieurs fois le même nom effacera les précédents enregistrements), appuyer sur "save" pour démarrer l'enregistrement, et "arreter" pour sauvegarder ledit enregistrement
+Pour ouvrir un ancien enregistrement:
+-hard refresh la page (ctrl+shift+r) pour que les enregistrements effectués se mettent à jour 
+-cliquer sur "ancien enregistrement" puis sur l'enregistrement désiré pour le rejouer
+Pour arrêter le microphone, éteindre le serveur
+## License:
+[MIT](License)
