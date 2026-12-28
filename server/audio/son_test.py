@@ -1,5 +1,5 @@
 import sounddevice as sd
-from audio.analyse import analyse_audio
+from .analyse import analyse_audio
 
 
 def get_usb_mic_config():

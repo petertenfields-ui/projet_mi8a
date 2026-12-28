@@ -2,8 +2,8 @@ import asyncio
 import sounddevice as sd
 import json
 import websockets
-from audio.analyse import analyse_audio
-from audio.son_test import get_usb_mic_config
+from .analyse import analyse_audio
+from .son_test import get_usb_mic_config
 BLOCK_SIZE = 2048
 SERVER_URL = "ws://127.0.0.1:8000/ws/audio"
 audio_queue = asyncio.Queue(maxsize = 10)
@@ -54,11 +54,10 @@ async def sending():
             finally:
                 audio_queue.task_done()
 async def main():
-    await asyncio.gather(
-        prod(),
-        sending()
-    )
-
+    async with asyncio.TaskGroup() as group:
+        group.create_task(prod())
+        group.create_task(sending())
+"""
 if __name__ == "__main__":
     asyncio.run(main())
-
+"""

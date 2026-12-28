@@ -4,9 +4,10 @@ import re
 import os
 import json
 from server.database import init_db, add_sound
+import asyncio 
+from server.audio.control import controller
 router = APIRouter()
 connections: set[WebSocket] = set()
-
 
 @router.websocket("/ws/audio")
 async def receive_audio(websocket: WebSocket):
@@ -38,12 +39,14 @@ async def visualisation(websocket: WebSocket):
     try:
         while True:
             start = await websocket.receive_text()
+            print(repr(start))
+            print(start=="start")
             if start == "start":
-                with open('audio/capture&transfer.py','r') as file:
-                    code = file.read()
-                    exec(code)
-                start = ""
-                
+                await controller.start()
+                print("hello")
+            elif start == "stop":
+                await controller.stop()
+                 
     except WebSocketDisconnect:
         print("brows disconnected")
         connections.discard(websocket)

@@ -108,9 +108,9 @@ const button = document.getElementById("start");
 let pressed = false;
 
 button.addEventListener('click', () => {
-    socket.send(JSON.stringify(
+    socket.send(
         "start"
-    ));
+    );
 });
 socket.onmessage = (event) =>{
     const audio = JSON.parse(event.data);

@@ -6,13 +6,24 @@ from server.api.websocket import router as websocket_router
 from pathlib import Path
 from server.database import init_db, count_sounds, get_sound, list_sound, DB_PATH
 from contextlib import asynccontextmanager
+from server.audio.control import controller
+from server.audio.gpio_button import setup_button
+import asyncio
 import json
 BASE_DIR = Path(__file__).resolve().parent
 templates = Jinja2Templates(directory=str(BASE_DIR/"templates"))
 @asynccontextmanager
 async def lifespan(app : FastAPI):
+    task = asyncio.create_task(controller.wait())
+    app.state.audio_controller = controller
     init_db()
+    button = setup_button(controller.request_start)
     yield
+    if button:
+        button.close()
+    task.cancel()
+    await controller.stop()
+    
 app = FastAPI(lifespan=lifespan)
 app.include_router(websocket_router)
 app.mount("/static", StaticFiles(directory=str(BASE_DIR/"static")), name="static")

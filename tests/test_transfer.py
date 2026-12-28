@@ -28,4 +28,4 @@ async def main():
             elapsed = time.perf_counter() - start_time
             
             await asyncio.sleep(max(0, duration - elapsed))
-asyncio.run(main())
+#asyncio.run(main())
