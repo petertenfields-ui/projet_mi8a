@@ -5,3 +5,4 @@ websockets
 numpy
 jinja2
 gpiozero
+lgpio
