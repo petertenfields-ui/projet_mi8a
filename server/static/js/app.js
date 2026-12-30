@@ -2,6 +2,7 @@
 import {run} from "./waves.js";
 import { displayRecordings } from "./apparence.js";
 
+// État de l'enregistrement en cours
 let is_recording = false;
 let start_time = null;
 let observations = [];
@@ -11,17 +12,18 @@ const bouton = document.getElementsByName("save")[0];
 const stop = document.getElementsByName("arreter")[0];
 console.log("Save element:", bouton);
 console.log("Stop element:", stop);
+// WebSockets : contrôle/flux visuel et sauvegarde
 const socket = new WebSocket(`ws://${window.location.host}/ws/visual`);
 const saveSocket = new WebSocket(`ws://${window.location.host}/ws`);
 
 let playbackTimers = [];
-function stopReplay(){
+function stopReplay(){// Annule les timers de lecture en cours
     playbackTimers.forEach(timer => 
         clearTimeout(timer)
     );
     playbackTimers = [];
 }
-function replayRecording(observations){
+function replayRecording(observations){// Rejoue les observations selon leur écart temporel
     stopReplay();
     if (!observations || observations.length === 0){
         console.warn("recording is empty");
@@ -35,7 +37,7 @@ function replayRecording(observations){
     });
     
 }
-async function loadRecording(id){
+async function loadRecording(id){// Charge et rejoue un enregistrement par id
     try {
         const response = await fetch("/api/recordings/"+id);
         if (!response.ok){
@@ -48,7 +50,7 @@ async function loadRecording(id){
         console.error("error loading record", error);
     }
 }
-async function loadRecordings(){
+async function loadRecordings(){// Récupère la liste des enregistrements pour l'UI
     try {
         const response = await fetch("/api/recordings");
         if (!response.ok){
@@ -67,7 +69,7 @@ async function loadRecordings(){
 document.addEventListener("DOMContentLoaded", () => {
     loadRecordings();
 })
-function startRecording(){
+function startRecording(){// Initialise et notifie le début d'enregistrement
     console.log("ici");
     if (saveSocket.readyState !== WebSocket.OPEN) return;
     recName = document.getElementsByName("nom")[0]?.value.trim()||"untitled";
@@ -80,7 +82,7 @@ function startRecording(){
     }));
     console.log("recording has started minasama");
 }
-function saveRecording(){
+function saveRecording(){// Calcule la durée et envoie les données à sauvegarder
     if (!is_recording||saveSocket.readyState!==WebSocket.OPEN) return;
     const duration = (Date.now() - start_time)/1000;    
     is_recording = false;
