@@ -1,3 +1,4 @@
+// Charge un JSON et affiche son contenu en console
 export function fetchJSONdata(jsonfile){
     fetch(jsonfile)
         .then(response =>{
