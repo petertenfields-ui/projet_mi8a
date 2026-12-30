@@ -1,3 +1,4 @@
+/* Polices locales */
 @font-face {
   font-family: "Bakula";
   src: url("../fonts/Bakula.ttf") format("truetype");
@@ -8,19 +9,23 @@
   src: url("../fonts/Melody Days.otf") format("opentype");
 }
 
+/* Police et taille par défaut */
 body {
   font-family: "Melody", sans-serif;
   font-size : 20px
 }
 
+/* Masquage d'élément */
 .cache {
     display: none;
 }
 
+/* Bouton rectangulaire */
 .bouton_rect {
   font-family: "Bakula", sans-serif;
 }
 
+/* Bouton rond centré en bas */
 .bouton_rond {
   font-family: "Melody", sans-serif;
   position: absolute;
