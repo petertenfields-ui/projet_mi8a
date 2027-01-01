@@ -107,7 +107,7 @@ socket.onopen = () => {
     console.log("stuff1");
 };
 const button = document.getElementById("start");
-let pressed = false;
+let quietTimer = undefined;
 
 button.addEventListener('click', () => {
     socket.send(
@@ -124,10 +124,9 @@ socket.onmessage = (event) =>{
         console.log("just status", audio);
         return;
     }
-    if (!pressed){
-        button.click();
-        pressed = true;
-    }
+    button.style.display = "none";
+    clearTimeout(quietTimer);
+    quietTimer = setTimeout(()=>button.style.display = "", 500);
     //test:
     console.log("bien reçu", audio);
     // appeler la fonction pour dessiner

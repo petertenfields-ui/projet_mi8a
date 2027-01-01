@@ -108,7 +108,7 @@ function animate(time) {
 }
 export function run(data) {
     console.log("Inside wave", data);
-    latest = data;
+    latest = data.samples ?? data;
     console.log("updated!");
 };
 animate();
