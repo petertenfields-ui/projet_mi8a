@@ -18,7 +18,7 @@ async def lifespan(app : FastAPI):
     task = asyncio.create_task(controller.wait())
     app.state.audio_controller = controller
     init_db()
-    button = setup_button(controller.request_start)
+    button = setup_button(controller.request_toggle)
     yield
     if button:
         button.close()

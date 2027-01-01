@@ -114,6 +114,10 @@ button.addEventListener('click', () => {
         "start"
     );
 });
+const bouton_pause = document.getElementById("pause");
+bouton_pause.addEventListener("click", () => {
+    socket.send("stop");
+});
 socket.onmessage = (event) =>{
     const audio = JSON.parse(event.data);
     if (audio.status){

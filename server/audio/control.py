@@ -5,7 +5,7 @@ class RecordControl:
         '''Initialise l'état de capture et les événements asyncio.'''
         self.recording = False
         self.task = None
-        self.start_event = asyncio.Event()
+        self.toggle_event = asyncio.Event()
         self.stop_event = asyncio.Event()
         self.loop = None
     async def start(self):
@@ -22,10 +22,10 @@ class RecordControl:
             return
         self.recording = False
         self.task = None
-    def request_start(self):
+    def request_toggle(self):
         '''Déclenche un démarrage thread-safe (ex. bouton GPIO).'''
         if self.loop:
-            self.loop.call_soon_threadsafe(self.start_event.set)
+            self.loop.call_soon_threadsafe(self.toggle_event.set)
     async def stop(self):
         '''Annule et attend la fin de la tâche en cours.'''
         if not self.recording:
@@ -42,7 +42,13 @@ class RecordControl:
         '''Boucle d'attente des demandes de démarrage.'''
         self.loop = asyncio.get_running_loop()
         while True:
-            await self.start_event.wait()
-            self.start_event.clear()
+            await self.toggle_event.wait()
+            self.toggle_event.clear()
+            await self.toggle()
+    async def toggle(self):
+        '''Change l'état du controlleur après pression du bouton.'''
+        if self.recording:
+            await self.stop()
+        else:
             await self.start()
 controller = RecordControl()
