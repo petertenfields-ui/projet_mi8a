@@ -10,6 +10,8 @@
     document.getElementById("recordBox").innerHTML = box;
     document.querySelectorAll(".enregistrement").forEach(button => {
       button.addEventListener("click", () => {
+        document.getElementById("recordBox").style.display = "none";  
+        bouton_r.style.display = 'none';
         onOpen(button.dataset.id);
       });
     });
@@ -25,5 +27,4 @@ const button = document.getElementById("ancien");
 document.getElementById("recordBox").style.display = "none";
 button.addEventListener("click", () => {
   document.getElementById("recordBox").style.display = "block";
-  bouton_r.style.display = 'inline-block' ;
 })

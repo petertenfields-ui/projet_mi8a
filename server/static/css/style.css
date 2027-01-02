@@ -14,6 +14,7 @@
   src: url("../fonts/PatrickHand-Regular.ttf") format("truetype");
 }
 
+/* Police et taille par défaut */
 body {
   font-size : 20px;
   color: #0C969C;
@@ -29,6 +30,7 @@ hr {
   border-top: 2px solid #032F30;
 }
 
+/* Bouton pour ouvrir les anciens enregistrement */
 .bouton_recta {
   font-size: 15px;
   font-family: "Pat", sans-serif;
@@ -49,6 +51,7 @@ hr {
   width: 80px;
 }
 
+/* Bouton open */
 .enregistrement {
   font-family: "Pat", sans-serif;
   background-color: #0C969C;
@@ -57,7 +60,7 @@ hr {
   border-radius: 10px;
 }
 
-/* a supp si plus d'interet  */
+/* Bouton rond centré en bas */
 .bouton_rond {
   font-family: "Melody", sans-serif;
   position: absolute;
@@ -73,6 +76,7 @@ hr {
   border-color: #6BA3BE;
 }
 
+/* Zone d'insertion du texte pour nommer fichier */
 input[name="nom"] {
   font-family: "Pat", sans-serif;
   border-radius: 10px;
@@ -84,6 +88,6 @@ input[name="nom"] {
 }
 
 #recordBox td:first-child {
-  font-family: "Patrick Hand", sans-serif;
+  font-family: "Pat", sans-serif;
   font-size: 20px;
 }
