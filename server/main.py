@@ -14,10 +14,11 @@ BASE_DIR = Path(__file__).resolve().parent
 templates = Jinja2Templates(directory=str(BASE_DIR/"templates"))
 @asynccontextmanager
 async def lifespan(app : FastAPI):
+    '''Initialise BDD, bouton GPIO et contrôleur audio, puis nettoie à l'arrêt.'''
     task = asyncio.create_task(controller.wait())
     app.state.audio_controller = controller
     init_db()
-    button = setup_button(controller.request_start)
+    button = setup_button(controller.request_toggle)
     yield
     if button:
         button.close()
@@ -29,6 +30,7 @@ app.include_router(websocket_router)
 app.mount("/static", StaticFiles(directory=str(BASE_DIR/"static")), name="static")
 @app.get("/")
 async def hello(request:Request):
+    '''Affiche la page d'accueil.'''
     return templates.TemplateResponse(
         request = request,
         name = "index.html",
@@ -39,6 +41,7 @@ async def hello(request:Request):
     )
 @app.get("/api/recordings")
 async def recordings(request:Request):
+    '''Liste les enregistrements avec leurs observations JSON.'''
     print("DB_PATH:",DB_PATH)
     sounds = list_sound()
     for i in range(len(sounds)):
@@ -62,6 +65,7 @@ async def recordings(request:Request):
     }
 @app.get("/api/recordings/{sound_id}")
 async def recording_detail(sound_id:int):
+    '''Retourne un enregistrement et ses observations (404 si absent).'''
     sound = get_sound(sound_id)
     print("is this represented?", sound)
     if sound is None:

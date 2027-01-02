@@ -3,6 +3,7 @@ from .analyse import analyse_audio
 
 
 def get_usb_mic_config():
+    '''Récupère l'index et la fréquence du micro USB (ou défaut)'''
     devices =sd.query_devices()
     
     # on cherche le micro usb dans la liste  des periferiques

@@ -12,15 +12,19 @@
         <h1>Transformation de son en vague</h1>
         <HR>
             <!-- refaire les noms / l'ordre -->
-        <input id="ancien" class="bouton_recta" type="button" name="prec_enre" value="ancien enregistrement">
-        <input name = "nom" value = "placeholder">                               <!-- c'est pour enregistrer le nom dans la bdd c'est ça? -->
-        <input class="bouton_rect" type="button" name="save" value="save">
-        <input class="bouton_rect" type="button" name="arreter" value="fin">
-        <input class="bouton_rect" type="button" name="pause" value="pause">   <!-- faire en sorte que le bouton se transforme en unpause-->
+        <input id="ancien" class="bouton_rect" type="button" name="prec_enre" value="ancien enregistrement">
+        
+        <span id="ancien_enre" class="cache">test</span>                   <!-- voir comment lier avec la bdd surement a transformer en input-->
+        <input name = "nom" value = "placeholder">
+        <input class="bouton_rect" type="button" name="save" value=" save ">
+        <input class="bouton_rect" type="button" name="arreter" value="fin ">
+        <input id = "pause" class="bouton_rect" type="button" name="pause" value=" || ">   <!-- faire en sorte que le bouton se transforme en unpause-->
          <HR>
+        <!-- Conteneur de la liste des enregistrements -->
         <div class = "btn-group" id = "recordBox">
         </div>    
         <div>
+        <!-- Zone de rendu des vagues + bouton principal -->
         <canvas id = "canvas1"></canvas>
         <input id="start" class="bouton_rond" type="button" name="commencer" value="START">   <!-- a supp si plus d'interet -->
         </div>

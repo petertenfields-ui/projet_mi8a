@@ -1,3 +1,4 @@
+/* Polices locales */
 @font-face {
   font-family: "Bakula";
   src: url("../fonts/Bakula.ttf") format("truetype");
@@ -37,6 +38,7 @@ hr {
   border-radius: 10px;
 }
 
+/* Bouton rectangulaire */
 .bouton_rect {
   font-size: 15px;
   font-family: "Pat", sans-serif;

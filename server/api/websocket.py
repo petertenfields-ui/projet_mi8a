@@ -10,8 +10,8 @@ router = APIRouter()
 connections: set[WebSocket] = set()
 
 @router.websocket("/ws/audio")
-async def receive_audio(websocket: WebSocket):
-    # Envoi de l'audio
+async def receive_audio(websocket: WebSocket) -> None :
+    '''Envoi de l'audio aux clients connectés.'''
     await websocket.accept()
     print("audio connect")
     try:
@@ -19,7 +19,7 @@ async def receive_audio(websocket: WebSocket):
             data = await websocket.receive_json()
             print("audio received")
             disconnected = []
-            for browser in connections:
+            for browser in connections: # Broadcast vers les clients connectés
                 try:
                     await browser.send_json(data)
                 except Exception:
@@ -32,7 +32,8 @@ async def receive_audio(websocket: WebSocket):
 
 
 @router.websocket("/ws/visual")
-async def visualisation(websocket: WebSocket):
+async def visualisation(websocket: WebSocket) -> None :
+    '''Connexion visuel + start/stop audio.'''
     await websocket.accept()
     connections.add(websocket)
     print("brosw connected")
@@ -52,13 +53,15 @@ async def visualisation(websocket: WebSocket):
         connections.discard(websocket)
 
 
-def process_name(name):
+def process_name(name) -> str :
+    '''Formatage du nom en slug.'''
     name = name.strip().lower()
     name = re.sub(r"[^a-z0-9\s-]", "", name)
     return re.sub(r"\s+", "-", name)
 
 
-def save_json(rec_name, rec_data):
+def save_json(rec_name, rec_data) -> str :
+    '''Sauvegarde JSON.'''
     os.makedirs("recordings", exist_ok=True)
     filename = f"{process_name(rec_name)}.json"
     filepath = os.path.join("recordings", filename)
@@ -68,7 +71,8 @@ def save_json(rec_name, rec_data):
 
 
 @router.websocket("/ws")
-async def websocket_endpoint(websocket: WebSocket):
+async def websocket_endpoint(websocket: WebSocket) -> None :
+    '''Enregistrement (start/data/save) + BDD.'''
     print("check")
     await websocket.accept()
     observations = []

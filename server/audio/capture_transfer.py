@@ -16,7 +16,7 @@ def audio_callback(indata, _frames, _time_info, _status):
     # on garde une copie du bloc sinon ca s'ecrase a chaque tour
     audio = indata[:, 0].copy()
 
-    features = analyse_audio(audio)
+    features = analyse_audio(audio, sample_size = SAMPLE_RATE)
     chunk = {
         "smp_rate": SAMPLE_RATE,
         "samples":features

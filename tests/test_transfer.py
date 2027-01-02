@@ -8,7 +8,7 @@ from server.audio import analyse_audio
 SERVER_URL = 'ws://127.0.0.1:8000/ws/audio'
 CHUNK_SIZE = 2048
 async def main():
-    
+    '''Envoie des features audio (ici sur du bruit généré) vers FastAPI en temps réel.'''
     with open('tests/audio_record.json', 'r') as f:
         d = json.load(f)
     rng = np.random.default_rng()
@@ -26,6 +26,6 @@ async def main():
             print("Sent",features)
             duration = CHUNK_SIZE / sample_rate
             elapsed = time.perf_counter() - start_time
-            
+            # Cadence l'envoi pour respecter la durée réelle du chunk
             await asyncio.sleep(max(0, duration - elapsed))
 #asyncio.run(main())
